@@ -149,3 +149,72 @@
 **What was done:** Checked the prompt log, project instructions, and revised specification. Added this request to the log. Attempted to check Git through the available command and VS Code task facilities, but the shell was unavailable and the VS Code terminal actions were interrupted by active user input. The temporary task configuration was removed.
 
 **Worked / checks:** Manually confirmed that `AGENTS.md` instructs logging future project requests and that `spec.md` contains the revised decisions and hand-calculable validation cases. Git status, repository initialization, and commit were not verified; no commit success or hash is claimed.
+
+## 2026-11-30 — Plan application build stages
+
+**Request**
+
+> Read my spec.md for the Crane Operator Desktop Simulator.
+>
+> Do not write any Python code or build the application yet.
+>
+> 1. Write a short overview of the complete application so we understand the finished goal.
+> 2. Propose 4–6 build stages. Start with a mockup of the Tkinter interface before implementing functionality.
+> 3. For each stage, explain:
+>
+> - What will be built
+> - Which files will change
+> - What I should personally check when the stage is finished
+> - What validation tests should be rerun after that stage
+> 4. Make sure the stages account for all required features:
+>
+> - Crane visualization and interface layout
+> - Keyboard controls and trolley/hook movement
+> - Load pickup and delivery targets
+> - Load chart and conservative capacity calculations
+> - 90% warning and overload failure
+> - Timer and scoring
+> - Wind simulation
+> - Precision placement bonus
+> 5. Keep the stages realistic for a beginner CCE 270 project and avoid overcomplicating the physics.
+> 6. Ask me questions or suggest improvements if you see anything missing.
+> First, show me your proposed overview and stages without editing files. I want to review and approve the plan before you add it to the spec.
+
+**Files changed:** `prompts.md`. `spec.md` and application files were not changed.
+
+**What was done:** Read `spec.md` and prepared a proposed application overview, staged build plan, stage-by-stage personal checks and validation, and questions about details that could use clarification. No Python code or application was built.
+
+**Worked / checks:** Manually inspected `spec.md` to ground the plan in its defined requirements and validation examples. No automated tests were run. The user asked to review and approve the plan before it is added to `spec.md`.
+
+## 2026-11-30 — Finalize build stages and update specification
+
+**Request**
+
+> I approve the overall plan with these changes and decisions:
+>
+> 1. Each load has its own matching delivery target. Loads cannot be delivered to the wrong target.
+> 2. Start the empty hook at 50 ft radius above the pickup area.
+> 3. Wind should use the controlled hook position plus wind displacement to determine the visible carried-load position. Keep it simple with no swing physics.
+> 4. Please split the feature work into separate stages/commits. Build the wind feature separately from the precision placement bonus. Timer and basic score should be implemented with the core delivery/game mechanics, while the precision bonus is a separate feature added afterward.
+> 5. Keep the stages beginner-friendly and testable, and rerun the relevant validation cases after every stage.
+> Please revise the build stages to reflect these decisions. Then, once the plan is finalized, add the overview and stages to spec.md under a Build stages section.
+>
+> Update prompts.md with this request, the decisions, and what you changed. Do not build the app yet. Show me the revised stages and confirm the spec was updated, so I can review it before we start Stage 1.
+
+**Files changed:** `spec.md`, `prompts.md`. No application files were created or changed.
+
+**What was done:** Updated the specification with the matching load-target rule, 50 ft starting hook position, and controlled-hook-plus-wind-displacement behavior. Added a finished-application overview and six separate build stages: interface mockup, movement, core delivery/capacity/timer/base score, wind, precision bonus, and integrated review. Each stage lists anticipated files, personal checks, validation to rerun, and its own commit boundary.
+
+**Worked / checks:** Manually inspected the updated specification and prompt log for the approved decisions and stage requirements. No application was built and no automated tests were run. The change is documentation-only; the user requested review of the revised stages before starting Stage 1.
+
+## 2026-11-30 — Commit specification and planning documents
+
+**Request**
+
+> The revised spec and six build stages look good. Before writing any application code, commit the revised specification and planning documents. Review the Git status, stage only AGENTS.md, spec.md, and prompts.md, and make a commit with the message “Revise specification and add build plan.” Show me the commit confirmation and the current Git status afterward. Do not begin Stage 1 yet.
+
+**Files changed:** `prompts.md` for this request log. `AGENTS.md`, `spec.md`, and `prompts.md` are the only files intended for staging; no application files are to be changed.
+
+**What was done:** Reviewed the VS Code Source Control view; it shows `prompts.md` and `spec.md` modified, with no other pending changes. The requested commit and final status check are still in progress.
+
+**Worked / checks:** Source Control shows two modified files and no staged changes before adding this request log. Commit success and post-commit status have not yet been verified.

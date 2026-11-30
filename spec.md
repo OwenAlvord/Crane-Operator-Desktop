@@ -9,8 +9,9 @@ This is a simplified student game, not real-world crane operating guidance, trai
 ## 2. Inputs
 
 - **Crane radius:** The horizontal distance in feet from the crane tower's center to the load's center. When no load is attached, use the hook's horizontal position.
+- **Starting position:** Start the empty hook at a 50 ft radius above the pickup area.
 - **Keyboard controls:** Left and Right move the hook horizontally in 1 ft steps. Space attempts to pick up a load at the pickup point or deliver a carried load at a target.
-- **Loads:** A small, fixed set of preloaded loads with different displayed weights. Only one load can be carried at a time. Use 8,000 lb, 12,000 lb, and 14,000 lb loads for the initial game and validation examples.
+- **Loads:** A small, fixed set of preloaded loads with different displayed weights. Only one load can be carried at a time. Use 8,000 lb, 12,000 lb, and 14,000 lb loads for the initial game and validation examples. Each load has its own matching delivery target and cannot be delivered to another target.
 - **Wind setting:** Before starting a round, the player selects a steady wind strength from 0 to 3 ft/s. Wind pushes in the displayed direction (rightward in the initial version) while a load is suspended. The selected strength stays fixed for the round.
 - **Round controls:** Start begins a round; Reset returns the game to its starting state.
 
@@ -45,13 +46,13 @@ Let `C` be the capacity at the looked-up radius and `W` be the load weight.
 - A load begins at the marked pickup point. The player moves the hook over it and presses Space to attempt pickup.
 - Pickup succeeds only if the hook is at the pickup point and the load passes the capacity check. If pickup is blocked, the load remains at the pickup point and the interface explains why.
 - While carrying a load, Left and Right move the hook and load. The displayed radius and capacity status update as the load moves. Movement that would take the load beyond 150 ft is blocked.
-- A delivery target has a 10 ft horizontal delivery zone around its center. Pressing Space within this zone delivers the load. Outside the zone, the load remains suspended and the interface prompts the player to move closer.
+- A delivery target has a 10 ft horizontal delivery zone around its center. Pressing Space within this zone delivers the load only if it is the matching target. Pressing Space at a wrong target or outside the matching target's zone leaves the load suspended and the interface explains what to do.
 - Successfully delivered loads are removed from play. The player then picks up the next load.
 
 ### Wind
 
 - Wind is a simple sideways displacement, not a force or full physics simulation.
-- While carrying a load, wind displacement is `wind strength × seconds since pickup`, in the selected direction. The player can counter the displacement by moving the hook in the opposite direction.
+- While carrying a load, wind displacement is `wind strength × seconds since pickup`, in the selected direction. The visible load position is the controlled hook position plus this displacement. The player can counter the displacement by moving the hook in the opposite direction.
 - Use the displaced load position for radius, delivery-zone, and precision calculations. Do not apply wind while the hook is empty.
 
 ### Timer and score
@@ -131,7 +132,63 @@ At 74 ft, the capacity is 13,000 lb and 90% is `13,000 × 0.90 = 11,700 lb`.
 ## 9. Features
 
 - Keyboard-controlled horizontal crane and hook movement, pickup, and delivery.
-- A fixed set of differently weighted loads and building delivery targets.
+- A fixed set of differently weighted loads, each with its own matching building delivery target.
 - Conservative, upward load-chart lookup and clear capacity warnings or blocked overloads.
 - A simple adjustable wind setting that displaces a suspended load sideways.
 - A timer and score with a center-proximity precision placement bonus.
+
+## 10. Build stages
+
+### Finished application overview
+
+The finished application is a simple Windows Tkinter game. The player uses the keyboard to move a crane trolley and hook, pick up three preset loads, and deliver each load to its own matching target. A 2D crane scene and status area show the load, radius, chart capacity, capacity warnings, wind, elapsed time, score, and delivery feedback. The game uses conservative load-chart lookup, blocks overloads, and adds wind displacement and a precision placement bonus without simulating load swing or detailed crane physics.
+
+Each stage below is a separate implementation milestone and should be committed separately after its checks are complete. The test cases listed are planned checks, not claims that tests have already been run.
+
+### Stage 1: Tkinter interface mockup
+
+- **Build:** Create the static window and 2D scene with crane tower, trolley, hook starting at 50 ft over the pickup area, loads, matching targets, buildings, and visible controls/status areas. Include a static wind selector, timer, score, and feedback display. No game functionality yet.
+- **Files:** `app.py`; `prompts.md`.
+- **Personal check:** Launch the window and confirm the scene and key information are visible, readable, and laid out clearly.
+- **Validation to rerun:** Manually launch and close the mockup and inspect the layout. No automated test is needed for this static stage.
+- **Commit boundary:** Commit the mockup as its own stage.
+
+### Stage 2: Keyboard movement
+
+- **Build:** Add Left/Right movement in 1 ft steps, update the scene and displayed empty-hook radius, and allow the empty hook to move up to 160 ft. Keep the 50 ft initial position.
+- **Files:** `app.py`; `prompts.md`.
+- **Personal check:** Confirm each key press moves one foot, the radius display follows, and movement behaves at both ends of the empty-hook range.
+- **Validation to rerun:** Repeat Stage 1's launch/layout check; manually check 1 ft movement, the 50 ft starting position, and the 160 ft empty-hook limit.
+- **Commit boundary:** Commit movement separately from later game rules.
+
+### Stage 3: Core delivery game, capacity, timer, and base score
+
+- **Build:** Add the fixed loads and their individual matching targets, pickup and delivery controls, and one-load-at-a-time progression. Implement chart lookup, outside-chart blocking, the 90% warning, overload blocking, and carried-load movement limits. Start the timer at round start, stop it after the last delivery, award 100 base points per successful delivery, and reset round state, timer, and score.
+- **Files:** `app.py`, `game_logic.py`, `tests/test_game_logic.py`, `prompts.md`.
+- **Personal check:** Play through the pickups and deliveries; verify the wrong target is rejected, a blocked pickup leaves the load at pickup, and the timer and base score update and reset correctly.
+- **Validation to rerun:** Repeat the layout and movement checks. Check chart lookup at 49, 74, 75, 76, 150, and 151 ft; capacity boundaries at 11,699, 11,700, 13,000, and 13,001 lb at 74 ft; pickup allowance/blocking; correct-target-only delivery; and delivery-zone distances of 10 and 10.1 ft. Check base score, timer stop, and Reset behavior.
+- **Commit boundary:** Commit core delivery mechanics and base timer/score together, before adding wind or precision scoring.
+
+### Stage 4: Wind simulation
+
+- **Build:** Make the 0–3 ft/s wind selector functional before a round. While carrying a load, calculate visible load position from the controlled hook position plus wind displacement since pickup. Use that position for radius and target-zone checks; do not apply wind while the hook is empty. Keep the movement and physics simple and respect the 150 ft carried-load limit.
+- **Files:** `app.py`, `game_logic.py`, `tests/test_game_logic.py`, `prompts.md`.
+- **Personal check:** Select wind, carry a load, observe its displacement, and counter it with opposite hook movement. Confirm wind does not move the empty hook or load.
+- **Validation to rerun:** Repeat Stages 1–3 checks. With wind at 2 ft/s, verify displacement after 5 seconds is 10 ft and that displayed load position, radius, capacity status, and delivery-zone check use the displaced position. Check the carried-load 150 ft limit.
+- **Commit boundary:** Commit wind behavior separately from precision scoring.
+
+### Stage 5: Precision placement bonus
+
+- **Build:** Add the bonus based on the distance between the displaced load center and its matching target center: 50 points at 2 ft or closer, 25 points above 2 ft through 5 ft, and no bonus above 5 ft through the 10 ft delivery limit.
+- **Files:** `app.py`, `game_logic.py`, `tests/test_game_logic.py`, `prompts.md`.
+- **Personal check:** Deliver at different distances from a matching target and confirm feedback identifies any bonus and the score total.
+- **Validation to rerun:** Repeat Stages 1–4 checks. Check placements at 1, 2, just above 2, 4, 5, just above 5, 8, 10, and 10.1 ft; verify the expected bonus at each boundary. Confirm the three-delivery example totals 375 points and elapsed time does not affect score.
+- **Commit boundary:** Commit the precision bonus separately from wind and core delivery.
+
+### Stage 6: Integrated review and final validation
+
+- **Build:** Resolve issues found during the complete playthrough, improve unclear labels or feedback, and ensure the interface and all implemented rules work together. Do not add extra physics or unrelated features.
+- **Files:** `app.py`, `game_logic.py`, `tests/test_game_logic.py`, `prompts.md`; update this specification only if an approved rule clarification is needed.
+- **Personal check:** Play a complete round from Start through all matching deliveries, including a warning, a blocked lift, wind, precision scoring, and Reset.
+- **Validation to rerun:** Rerun the complete applicable validation set from Stages 1–5, including all chart and capacity boundaries, target matching, wind displacement, timer, base score, precision bonus, and full-round completion. Report automated test results only after running the tests.
+- **Commit boundary:** Make a separate final integration/polish commit after the full checks.
