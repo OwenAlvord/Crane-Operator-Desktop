@@ -85,6 +85,19 @@ Let `C` be the capacity at the looked-up radius and `W` be the load weight.
 
 Check these cases by hand and in the finished application:
 
+### Validation results
+
+| Test case | Expected/reference result | Actual result | Verification |
+|---|---|---|---|
+| Radius 74 ft chart lookup | Use the 75 ft row; capacity is 13,000 lb. | Returned `(75, 13000)`. | Automated: `test_conservative_chart_lookup_boundaries` passed. |
+| 14,000 lb load at 74 ft | Overload; pickup is blocked because 14,000 lb exceeds 13,000 lb. | Returned overload status with 13,000 lb capacity. | Automated: `test_capacity_warning_and_overload_boundaries_at_74_feet` passed. |
+| Property: chart capacity as radius increases from 0 through 150 ft | Capacity never increases as the radius increases; every radius has a chart capacity. | Both conditions held for all integer radii from 0 through 150 ft. | Automated: `test_capacity_does_not_increase_as_radius_increases` passed. |
+| Three precision placements at 1, 4, and 8 ft | Award 150, 125, and 100 points respectively; total 375. | Returned `[150, 125, 100]`, total 375. | Automated: `test_delivery_points_match_the_three_load_example` passed. |
+| 2 ft/s wind for 5 seconds | Displacement is 10 ft. | Returned 10 ft. | Automated: `test_wind_displacement_is_strength_times_elapsed_time` passed. |
+| Launch and manual playthrough | Application opens and the simulator can be played. | User reports the app launches and the simulator works after manual testing. | User-reported manual check; not independently repeated during this documentation/test run. |
+
+Automated results above were obtained by running `tests/test_app_logic.py` with the workspace-selected Python interpreter. GUI behavior is not covered by these automated logic tests.
+
 ### Chart lookup
 
 - Radius 49 ft → use 50 ft row → 20,000 lb capacity.

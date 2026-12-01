@@ -213,8 +213,41 @@
 
 > The revised spec and six build stages look good. Before writing any application code, commit the revised specification and planning documents. Review the Git status, stage only AGENTS.md, spec.md, and prompts.md, and make a commit with the message “Revise specification and add build plan.” Show me the commit confirmation and the current Git status afterward. Do not begin Stage 1 yet.
 
-**Files changed:** `prompts.md` for this request log. `AGENTS.md`, `spec.md`, and `prompts.md` are the only files intended for staging; no application files are to be changed.
+**Files changed:** `spec.md` and `prompts.md` were committed. `AGENTS.md` was clean and unchanged. No application files were changed during that request.
 
-**What was done:** Reviewed the VS Code Source Control view; it shows `prompts.md` and `spec.md` modified, with no other pending changes. The requested commit and final status check are still in progress.
+**What was done:** Staged only the modified `spec.md` and `prompts.md`; `AGENTS.md` required no staging because it had no changes. Created the requested commit, including the required co-author trailer.
 
-**Worked / checks:** Source Control shows two modified files and no staged changes before adding this request log. Commit success and post-commit status have not yet been verified.
+**Worked / checks:** The VS Code Source Control Graph showed the commit titled “Revise specification and add build plan” with the co-author trailer. Afterward, the Source Control view showed branch `main` without pending changes and an empty Changes section. The commit hash was not captured. No tests were run for this documentation-only commit.
+
+## 2026-11-30 — Build the complete crane simulator
+
+**Request**
+
+> Your PowerShell and Computer Use tools failed. Stop trying to use those tools. Use the VS Code integrated terminal that is already open and available. Do not waste time on the specification or Git commits right now. Create app.py immediately and implement the complete crane simulator from the existing spec, including crane movement, loads, load chart capacity checks, timer, score, wind, and precision placement. Make it runnable with python app.py. Prioritize finishing the working app. Do not ask questions.
+
+**Files changed:** `app.py`, `tests/test_app_logic.py`, and `prompts.md`. `spec.md` was not changed.
+
+**What was done:** Built a single-file Tkinter game with a 2D crane scene, keyboard movement, three loads and their matching targets, conservative load-chart checks, 90% warnings, overload blocking, timer, base scoring, wind displacement, and precision bonuses. Added focused unit tests for chart lookup, capacity boundaries, delivery range and scoring, and wind arithmetic. Removed a temporary VS Code task file after its terminal did not produce output.
+
+**Worked / checks:** VS Code Problems reported no errors in `app.py` or `tests/test_app_logic.py`. Automated tests and GUI launch were not verified: VS Code test discovery had no registered Python test controller, and the task runner reported no terminal/output. The requested runtime command was not run, so the app's launch is not claimed as tested.
+
+## 2026-11-30 — Complete submission documentation and logic checks
+
+**Request**
+
+> The app launches and I manually tested it. The simulator works. Now finish the submission requirements without changing working functionality.
+>
+> 1. Run the automated logic tests in tests/test_app_logic.py using the available Python interpreter. Fix any test failures.
+> 2. Update README.md with clear installation instructions and how to run the app using python app.py.
+> 3. Ensure spec.md includes the required validation results table with at least 3 test cases, including 2 expected/reference cases and 1 property check. Use actual results where verified and clearly label any manually tested cases.
+> 4. Update prompts.md with the work completed and testing results.
+> 5. Check that AGENTS.md and all required files are present.
+> 6. Do not claim tests passed unless they actually ran.
+> 7. Do not redesign or break the working simulator.
+> Then report the exact files created, tests performed, and what remains for submission. Do not ask me questions.
+
+**Files changed:** Created `README.md`. Updated `spec.md`, `tests/test_app_logic.py`, and `prompts.md`. No application behavior in `app.py` was changed.
+
+**What was done:** Ran the logic suite with the workspace-selected Python interpreter, added a monotonic-capacity property test, and reran the suite. Added installation, launch, and test instructions to the README. Added a validation results table with automated expected/reference cases, the property check, and a clearly marked user-reported manual app check.
+
+**Worked / checks:** The first test run passed all 7 existing tests. The rerun passed all 8 tests, including the new property check; the interpreter used was the workspace-selected `.venv` Python 3 interpreter. The user's GUI launch/playthrough result is recorded as user-reported manual verification, not independently repeated here. Confirmed presence of `AGENTS.md`, `README.md`, `spec.md`, `prompts.md`, `app.py`, and `tests/test_app_logic.py`. No test failures occurred; no fixes to failing tests were needed.
