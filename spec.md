@@ -94,7 +94,8 @@ Check these cases by hand and in the finished application:
 | Property: chart capacity as radius increases from 0 through 150 ft | Capacity never increases as the radius increases; every radius has a chart capacity. | Both conditions held for all integer radii from 0 through 150 ft. | Automated: `test_capacity_does_not_increase_as_radius_increases` passed. |
 | Three precision placements at 1, 4, and 8 ft | Award 150, 125, and 100 points respectively; total 375. | Returned `[150, 125, 100]`, total 375. | Automated: `test_delivery_points_match_the_three_load_example` passed. |
 | 2 ft/s wind for 5 seconds | Displacement is 10 ft. | Returned 10 ft. | Automated: `test_wind_displacement_is_strength_times_elapsed_time` passed. |
-| Launch and manual playthrough | Application opens and the simulator can be played. | User reports the app launches and the simulator works after manual testing. | User-reported manual check; not independently repeated during this documentation/test run. |
+| Complete logic test suite | All logic tests pass. | 8 tests ran; all 8 passed. | Automated: ran `tests/test_app_logic.py` with the workspace-selected Python interpreter on 2026-11-30. |
+| Application launch and manual playthrough | Application opens and the simulator can be played. | User confirms the app launches and the simulator works after manual testing. | User-reported manual confirmation; not independently repeated during this validation run. |
 
 Automated results above were obtained by running `tests/test_app_logic.py` with the workspace-selected Python interpreter. GUI behavior is not covered by these automated logic tests.
 

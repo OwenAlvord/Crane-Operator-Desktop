@@ -251,3 +251,22 @@
 **What was done:** Ran the logic suite with the workspace-selected Python interpreter, added a monotonic-capacity property test, and reran the suite. Added installation, launch, and test instructions to the README. Added a validation results table with automated expected/reference cases, the property check, and a clearly marked user-reported manual app check.
 
 **Worked / checks:** The first test run passed all 7 existing tests. The rerun passed all 8 tests, including the new property check; the interpreter used was the workspace-selected `.venv` Python 3 interpreter. The user's GUI launch/playthrough result is recorded as user-reported manual verification, not independently repeated here. Confirmed presence of `AGENTS.md`, `README.md`, `spec.md`, `prompts.md`, `app.py`, and `tests/test_app_logic.py`. No test failures occurred; no fixes to failing tests were needed.
+
+## 2026-11-30 — Finalize simulator submission stage
+
+**Request**
+
+> The simulator is working and all 8 automated tests passed. Finish this stage now.
+>
+> 1. Review the current changes.
+> 2. Make sure `__pycache__` and `.pyc` files are not committed. Add a `.gitignore` if needed.
+> 3. Make sure `app.py`, the test file, and `prompts.md` are included.
+> 4. Update `spec.md` with the validation results, including the 8 passing tests and manual launch confirmation.
+> 5. Commit all completed work with a meaningful commit message.
+> Do not add unnecessary features. Finish and report what was committed and what remains for submission.
+
+**Files changed:** Created `.gitignore`. Updated `spec.md` and `prompts.md`. `app.py` and `tests/test_app_logic.py` were reviewed and are already included in the existing application commit; their functionality was not changed.
+
+**What was done:** Reviewed the current Source Control changes. Added ignore rules for Python cache directories, compiled Python files, and the local virtual environment. Made the full eight-test result and the user-reported manual launch/playthrough confirmation explicit in the specification's validation table. Recorded this request.
+
+**Worked / checks:** File searches found generated `__pycache__` directories and `.pyc` files before adding the root ignore rules. The Source Control view showed the application commit already includes `app.py` and the test suite. The 8 passing logic tests were run in the preceding validation task; they were not rerun for this commit-preparation task. The commit and final repository status are pending verification.
